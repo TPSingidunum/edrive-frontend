@@ -13,7 +13,7 @@ const errorField = ref<string>('')
 const mode = useColorMode()
 const schema = z.object({
   username: z.string(),
-  email: z.string().email('Must be a valid Email'),
+  email: z.email('Must be a valid Email'),
   password: z.string().min(8, 'Must be at least 8 characters'),
   confirmPassword: z.string().min(1, 'Must enter confirmPassword'),
 })

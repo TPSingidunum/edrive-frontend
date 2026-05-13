@@ -1,7 +1,7 @@
 import axios from 'axios'
 
 const middlewareClient = axios.create({
-  baseURL: 'https://localhost:8443',
+  baseURL: 'http://localhost:8000',
   headers: {
     'Content-Type': 'application/json',
   },
@@ -70,7 +70,7 @@ function getDownloadFilename(headers: Record<string, unknown>, fallback: string)
 
 export async function checkMiddlewareStatus(): Promise<boolean> {
   try {
-    const response = await middlewareClient.get('/api/status')
+    const response = await middlewareClient.get('/api/health')
     return response.status === 200
   } catch (error) {
     console.error('Middleware service not available:', error)
