@@ -68,7 +68,7 @@ export async function getCurrentPublicKey(): Promise<ApiResult> {
 }
 
 export function registerPublicKey(data: { keyId: string; publicKey: string }): Promise<ApiResult> {
-  return makeRequest(() => apiClient.post('/api/keys/register', data))
+  return makeRequest(() => apiClient.post('/api/user/register/key', data))
 }
 
 export async function getUserInformation(): Promise<User> {
