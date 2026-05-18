@@ -90,7 +90,7 @@ export async function getCertificates(): Promise<Certificate[]> {
 
 export async function getPublicKey(keyId: string): Promise<PublicKeyResult | undefined> {
   try {
-    const response = await middlewareClient.get(`/api/${encodeURIComponent(keyId)}/public-key`, {
+    const response = await middlewareClient.get(`/api/public-key/${encodeURIComponent(keyId)}`, {
       responseType: 'text',
       headers: {
         Accept: 'text/plain',
