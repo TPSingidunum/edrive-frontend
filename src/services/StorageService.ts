@@ -16,7 +16,7 @@ export function uploadFile(
   formData.append('file', file)
 
   return makeRequest(() =>
-    apiClient.post('/api/storage/upload', formData, {
+    apiClient.post('/api/storage/upload/file', formData, {
       headers: {
         'Content-Type': 'multipart/form-data',
       },
@@ -30,7 +30,7 @@ export function uploadFile(
 }
 
 export function createFolder(data: CreateFolder): Promise<ApiResult> {
-  return makeRequest(() => apiClient.post('/api/storage/folder', data))
+  return makeRequest(() => apiClient.post('/api/storage/create/folder', data))
 }
 
 export function getWorkspaces(): Promise<Workspace[]> {

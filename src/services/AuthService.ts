@@ -72,5 +72,5 @@ export function registerPublicKey(data: { keyId: string; publicKey: string }): P
 }
 
 export async function getUserInformation(): Promise<User> {
-  return await makeRequest(() => apiClient.get('/api/user'))
+  return await makeRequest(() => apiClient.get('/api/user/me'))
 }
